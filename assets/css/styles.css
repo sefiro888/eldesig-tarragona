@@ -763,3 +763,49 @@ html[data-portada="escaparate"] .portada:not(.p-escaparate){display:none!importa
   .pe-arco figcaption{font-size:1rem;padding:4px 12px}
   .pe-2 .sello{width:84px;height:84px;right:-22px;bottom:40px}
 }
+
+/* ==========================================================================
+   Listas con vida: burbuja de color con dibujo propio, número cosido,
+   pespunte al pasar, flecha y entrada escalonada
+   ========================================================================== */
+.lista{gap:14px;counter-reset:li}
+.lista li{counter-increment:li;padding:18px 54px 18px 86px;border-radius:20px;min-height:84px;display:flex;flex-direction:column;justify-content:center;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--bg,var(--lila)) 55%,var(--papel)) 0,var(--papel) 34%);
+  border:1.5px solid color-mix(in srgb,var(--bg,var(--lila)) 80%,var(--lila-2));
+  box-shadow:0 16px 30px -24px rgba(43,47,94,.55);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.lista li::before{left:16px;width:54px;height:54px;border-radius:50%;background:var(--ico,url(../marcas/botones.webp)) center/72% no-repeat,var(--bg,var(--lila));
+  box-shadow:inset 0 0 0 3px var(--papel),0 0 0 1.5px color-mix(in srgb,var(--violeta) 35%,transparent),0 8px 16px -8px rgba(43,47,94,.5);transition:transform .45s var(--ease)}
+.lista li:nth-child(3n+2)::before,.lista li:nth-child(3n)::before{background:var(--ico,url(../marcas/carrete-mini.webp)) center/72% no-repeat,var(--bg,var(--lila))}
+.lista li::after{content:counter(li,decimal-leading-zero);position:absolute;right:18px;top:12px;font:700 1.35rem var(--f-script);color:color-mix(in srgb,var(--violeta) 55%,transparent);transition:.35s var(--ease)}
+.lista li b{font-family:var(--f-display);font-weight:600;font-size:1.12rem;color:var(--tinta)}
+.lista li span{color:var(--tinta-2,var(--gris))}
+.lista li:hover{transform:translateY(-4px) rotate(-.4deg);border-style:dashed;border-color:var(--violeta);box-shadow:0 24px 40px -24px rgba(43,47,94,.6)}
+.lista li:hover::before{transform:translateY(-50%) rotate(-14deg) scale(1.1)}
+.lista li:hover::after{content:"→";color:var(--violeta);font:800 1.3rem var(--f-body);top:50%;translate:0 -50%}
+/* entrada escalonada: cada tarjeta entra cosida tras la anterior */
+.rv .lista li{opacity:0;translate:-18px 0}
+.rv.in .lista li{animation:liEntra .7s var(--ease) forwards;animation-delay:calc(.15s + var(--k,0) * .09s)}
+@keyframes liEntra{to{opacity:1;translate:0 0}}
+/* un pequeño balanceo continuo del dibujo para que la lista respire */
+.rv.in .lista li::before{animation:liMece 5s ease-in-out infinite;animation-delay:calc(var(--k,0) * -.7s)}
+@keyframes liMece{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+@media (prefers-reduced-motion:reduce){.rv .lista li{opacity:1;translate:none}.rv.in .lista li,.rv.in .lista li::before{animation:none}}
+
+/* ==========================================================================
+   Marcas de agua también en el móvil: más pequeñas, suaves y pegadas a los bordes
+   ========================================================================== */
+@media (max-width:900px){
+  .wm.mv-off{display:block}
+  .wm{width:min(var(--w,160px),26vw)!important;opacity:calc(var(--o,.2) * 1.25)}
+  .cab .wm{opacity:calc(var(--o,.3) * .6)}
+  /* las que en escritorio flotan en el centro se van al borde derecho para no tapar texto */
+  .wm[style*="left:3"],.wm[style*="left:4"],.wm[style*="left:5"],.wm[style*="left:6"]{left:auto!important;right:-14px}
+  .wm[style*="left:2%"],.wm[style*="left:1%"],.wm[style*="left:3%"]{left:-14px!important}
+  .wm[style*="right:"]{margin-right:-14px}
+  .wm.vuela{animation-duration:22s}
+}
+@media (max-width:900px){
+  .lista li{padding:16px 16px 16px 76px;min-height:76px}
+  .lista li::before{left:12px;width:48px;height:48px}
+  .lista li::after{font-size:1.1rem;top:8px;right:12px}
+}
