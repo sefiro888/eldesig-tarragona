@@ -809,3 +809,9 @@ html[data-portada="escaparate"] .portada:not(.p-escaparate){display:none!importa
   .lista li::before{left:12px;width:48px;height:48px}
   .lista li::after{font-size:1.1rem;top:8px;right:12px}
 }
+
+/* ---------- Selector de portadas (botón propio, gemelo del de paletas) ---------- */
+.sel-portada{left:168px}
+.sel-portada .paletas-btn i{border-radius:50% 50% 8px 8px;background:url(../img/ig/gm-escaparate-novia-fiesta.webp) center 30%/cover;animation:balanceo 5s ease-in-out infinite;transform-origin:50% 100%}
+.paletas-panel button .mini{flex:none;width:66px;height:48px;object-fit:cover;border-radius:24px 24px 8px 8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+@media (max-width:600px){.sel-portada{left:76px}}

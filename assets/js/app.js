@@ -210,42 +210,39 @@
   w.addEventListener('scroll', frOn, { passive: true }); frOn();
   if (wa && !reduce) setInterval(function () { if (!wa.classList.contains('on')) return; wa.classList.remove('ring'); void wa.offsetWidth; wa.classList.add('ring'); }, 15000);
 
-  /* ---------- Selector de paletas ---------- */
-  var pal = $('.paletas');
-  if (pal) {
+  /* ---------- Selectores flotantes: paletas y portadas ---------- */
+  function marca() {
+    var t = de.getAttribute('data-tema') || 'lavanda';
+    $$('[data-tema]').forEach(function (b) { if (b !== de) b.setAttribute('aria-pressed', b.getAttribute('data-tema') === t); });
+  }
+  function marcaP() {
+    var t = de.getAttribute('data-portada') || 'mosaico';
+    $$('button[data-portada]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-portada') === t); });
+  }
+  $$('.paletas').forEach(function (pal) {
     var pbtn = $('.paletas-btn', pal);
-    function marca() {
-      var t = de.getAttribute('data-tema') || 'lavanda';
-      $$('[data-tema]', pal).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tema') === t); });
-    }
-    pbtn.addEventListener('click', function (e) { e.stopPropagation(); var o = pal.classList.toggle('on'); pbtn.setAttribute('aria-expanded', o); });
-    $$('.paletas-panel [data-tema]', pal).forEach(function (b) {
-      b.addEventListener('click', function () {
-        var t = b.getAttribute('data-tema');
-        if (t === 'lavanda') de.removeAttribute('data-tema'); else de.setAttribute('data-tema', t);
-        try { localStorage.setItem('eldesig-tema', t); } catch (e) {}
-        marca();
-      });
-    });
+    pbtn.addEventListener('click', function () { var o = pal.classList.toggle('on'); pbtn.setAttribute('aria-expanded', o); });
     d.addEventListener('click', function (e) { if (!pal.contains(e.target)) { pal.classList.remove('on'); pbtn.setAttribute('aria-expanded', 'false'); } });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') pal.classList.remove('on'); });
-    marca();
-    /* Portada (solo en index): mosaico · calle · escaparate */
-    function marcaP() {
-      var t = de.getAttribute('data-portada') || 'mosaico';
-      $$('[data-portada]', pal).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-portada') === t); });
-    }
-    $$('.paletas-panel [data-portada]', pal).forEach(function (b) {
-      b.addEventListener('click', function () {
-        var t = b.getAttribute('data-portada');
-        de.setAttribute('data-portada', t);
-        try { localStorage.setItem('eldesig-portada', t); } catch (e) {}
-        marcaP(); window.scrollTo(0, 0);
-        setTimeout(function () { window.dispatchEvent(new Event('scroll')); }, 60);
-      });
+  });
+  $$('.paletas-panel button[data-tema]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-tema');
+      if (t === 'lavanda') de.removeAttribute('data-tema'); else de.setAttribute('data-tema', t);
+      try { localStorage.setItem('eldesig-tema', t); } catch (e) {}
+      marca();
     });
-    marcaP();
-  }
+  });
+  $$('.paletas-panel button[data-portada]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-portada');
+      de.setAttribute('data-portada', t);
+      try { localStorage.setItem('eldesig-portada', t); } catch (e) {}
+      marcaP(); window.scrollTo(0, 0);
+      setTimeout(function () { window.dispatchEvent(new Event('scroll')); }, 60);
+    });
+  });
+  marca(); marcaP();
 
   /* ---------- Año ---------- */
   $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
