@@ -702,3 +702,64 @@ body,.top,.sec,.hero,.ph,.pie,.serv,.tag,.chip,.btn{transition:background-color 
   .oferta-grid .btns{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.oferta{animation:none}}
+
+/* ==========================================================================
+   Tres portadas para el index (selector «Portada» en el panel de Paletas)
+   ========================================================================== */
+html:not([data-portada]) .portada:not(.p-mosaico),
+html[data-portada="mosaico"] .portada:not(.p-mosaico),
+html[data-portada="calle"] .portada:not(.p-calle),
+html[data-portada="escaparate"] .portada:not(.p-escaparate){display:none!important}
+
+/* --- 2 · La calle --- */
+.p-calle .pc-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;animation:calleZoom 30s ease-in-out infinite alternate}
+.p-calle .pc-velo{background:
+  linear-gradient(90deg,color-mix(in srgb,var(--tinta) 92%,transparent) 0%,color-mix(in srgb,var(--tinta) 72%,transparent) 36%,color-mix(in srgb,var(--tinta) 12%,transparent) 64%,transparent 80%),
+  linear-gradient(180deg,transparent 65%,color-mix(in srgb,var(--tinta) 55%,transparent))}
+.pc-lado{position:relative;min-height:340px;justify-content:flex-end}
+.pc-lado .oferta{top:0;right:190px}
+.pc-lado .sello{width:150px;height:150px}
+
+/* --- 3 · Escaparate --- */
+.p-escaparate{position:relative;overflow:hidden;padding:clamp(46px,6vw,76px) 0 150px;text-align:center;
+  background:radial-gradient(900px 520px at 50% 0%,var(--rosa-claro),transparent 70%),radial-gradient(700px 400px at 100% 100%,var(--lila),transparent 70%),var(--crema)}
+.pe-fondo{position:absolute;inset:0;background:url(../img/estampado.webp) center/760px auto;opacity:.07;filter:var(--est-f,none);-webkit-mask:radial-gradient(ellipse 55% 45% at 50% 28%,transparent 30%,#000 75%);mask:radial-gradient(ellipse 55% 45% at 50% 28%,transparent 30%,#000 75%)}
+.pe-txt{position:relative;z-index:2;max-width:920px}
+.pe-txt .kicker,.pe-txt .btns,.pe-txt .chips,.pe-txt .maquina{justify-content:center}
+.pe-txt .lead{margin-inline:auto}
+.p-escaparate h1{font-size:clamp(2.6rem,5.4vw,4.6rem)}
+.pe-arcos{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:clamp(18px,3vw,44px);margin:56px auto 0;padding:0 20px;max-width:1240px}
+.pe-arco{position:relative;margin:0;width:clamp(190px,21vw,290px);aspect-ratio:3/4}
+.pe-arco>img:first-child{display:block;width:100%;height:100%;object-fit:cover;border-radius:999px 999px 20px 20px;border:7px solid var(--papel);box-shadow:0 30px 50px -26px rgba(43,47,94,.55)}
+.pe-2{width:clamp(230px,27vw,370px)}
+.pe-1{rotate:-4deg}.pe-3{rotate:4deg}
+.pe-guir{position:absolute;top:-24px;left:50%;width:104%;translate:-50% 0;pointer-events:none;filter:var(--est-f,none)}
+.pe-arco figcaption{position:absolute;left:50%;bottom:-18px;translate:-50% 0;white-space:nowrap;padding:6px 18px;border-radius:30px;background:var(--papel);box-shadow:var(--sombra);font:700 1.25rem var(--f-script);color:var(--violeta)}
+.pe-2 .sello{left:auto;right:-58px;bottom:60px;width:124px;height:124px}
+.pe-oferta{position:absolute;left:max(0px,calc(50% - 640px));top:-40px;z-index:3}
+.pe-pega{position:absolute;z-index:3;filter:drop-shadow(0 14px 18px rgba(43,47,94,.25));animation:flota 7s ease-in-out infinite}
+.pe-pega-1{right:max(0px,calc(50% - 640px));bottom:30px;width:150px}
+.pe-pega-2{left:max(10px,calc(50% - 600px));bottom:0;width:120px;animation-delay:-3s}
+
+/* --- selector de portada dentro del panel --- */
+.paletas-panel{max-height:calc(100vh - 110px);overflow:auto}
+.portadas-op{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.paletas-panel .portadas-op button{flex-direction:column;align-items:stretch;gap:6px;padding:6px;font-size:12.5px;text-align:center}
+.portadas-op img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.portadas-op small{font-size:10.5px!important;line-height:1.2}
+
+@media (max-width:1240px){.pe-oferta,.pe-pega{display:none}}
+@media (max-width:900px){
+  .p-calle .pc-foto{height:330px;bottom:auto;object-position:64% 78%;animation:none}
+  .p-calle .pc-velo{background:linear-gradient(180deg,color-mix(in srgb,var(--tinta) 8%,transparent) 0,color-mix(in srgb,var(--tinta) 25%,transparent) 150px,color-mix(in srgb,var(--tinta) 90%,transparent) 270px,color-mix(in srgb,var(--tinta) 95%,transparent))}
+  .pc-lado{min-height:0}
+  .pc-lado .oferta{display:none}
+  .pc-lado .sello{width:110px;height:110px}
+  .pe-arcos{gap:10px;margin-top:44px}
+  .pe-arco{width:29%}.pe-2{width:38%}
+  .pe-arco>img:first-child{border-width:4px}
+  .pe-guir{top:-14px}
+  .pe-1 figcaption,.pe-3 figcaption{display:none}
+  .pe-arco figcaption{font-size:1rem;padding:4px 12px}
+  .pe-2 .sello{width:84px;height:84px;right:-22px;bottom:40px}
+}

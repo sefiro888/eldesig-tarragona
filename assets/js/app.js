@@ -51,8 +51,8 @@
   });
 
   /* ---------- Máquina de escribir ---------- */
-  function typewriter() {
-    var el = $('[data-type]'); if (!el) return;
+  function typewriter() { $$('[data-type]').forEach(escribe); }
+  function escribe(el) {
     var words = el.getAttribute('data-type').split('|'), wi = 0, ci = 0, del = false;
     if (reduce) { el.textContent = words[0]; return; }
     (function tick() {
@@ -230,6 +230,21 @@
     d.addEventListener('click', function (e) { if (!pal.contains(e.target)) { pal.classList.remove('on'); pbtn.setAttribute('aria-expanded', 'false'); } });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') pal.classList.remove('on'); });
     marca();
+    /* Portada (solo en index): mosaico · calle · escaparate */
+    function marcaP() {
+      var t = de.getAttribute('data-portada') || 'mosaico';
+      $$('[data-portada]', pal).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-portada') === t); });
+    }
+    $$('.paletas-panel [data-portada]', pal).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-portada');
+        de.setAttribute('data-portada', t);
+        try { localStorage.setItem('eldesig-portada', t); } catch (e) {}
+        marcaP(); window.scrollTo(0, 0);
+        setTimeout(function () { window.dispatchEvent(new Event('scroll')); }, 60);
+      });
+    });
+    marcaP();
   }
 
   /* ---------- Año ---------- */
