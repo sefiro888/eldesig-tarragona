@@ -1,0 +1,9 @@
+# Solo se publica la web (HTML + assets). Material de trabajo fuera del repositorio:
+_ig/
+_build/
+PARA-CHATGPT/
+PROMPTS-IMAGENES/
+.claude/
+README.md
+*.png
+!assets/**/*.png

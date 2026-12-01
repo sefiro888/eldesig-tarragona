@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Botones flotantes WhatsApp + Instagram (brillantes, con halo y rebote)
+   Origen: demo Lumá Concept (27/11/2026). Autónomo: solo necesita este CSS,
+   botones-redes.js y el HTML de ejemplo de index.html.
+   Personalizar: --fr-bg (color del fondo de la web, para el borde de los globos),
+   --fr-ink (texto de la etiqueta), --fr-font.
+   ========================================================================== */
+:root{--fr-bg:#fff;--fr-ink:#1d1b16;--fr-font:system-ui,-apple-system,"Segoe UI",sans-serif;--fr-ease:cubic-bezier(.2,.8,.2,1)}
+
+.fr-dock a{position:fixed;right:22px;z-index:80;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;isolation:isolate;
+  opacity:0;pointer-events:none;transform:scale(.8);transition:opacity .4s,transform .35s var(--fr-ease)}
+.fr-dock a.on{opacity:1;pointer-events:auto;transform:none}
+.fr-dock svg{width:29px;height:29px;position:relative;z-index:2}
+/* halo que late */
+.fr-dock a::after{content:"";position:absolute;inset:-1px;border-radius:50%;z-index:-1;border:2px solid currentColor;animation:fr-halo 2.6s ease-out infinite}
+/* globo con número / corazón */
+.fr-dot{position:absolute;top:-3px;right:-3px;z-index:3;min-width:20px;height:20px;border-radius:10px;font:600 11px/20px var(--fr-font);text-align:center;box-shadow:0 0 0 2px var(--fr-bg);animation:fr-dot 2.4s ease-in-out infinite}
+/* etiqueta al pasar el ratón */
+.fr-lbl{position:absolute;right:calc(100% + 12px);top:50%;white-space:nowrap;padding:8px 14px;border-radius:30px;background:var(--fr-bg);color:var(--fr-ink);font:400 13px var(--fr-font);box-shadow:0 12px 30px -14px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08);opacity:0;transform:translate(8px,-50%);transition:opacity .3s,transform .4s var(--fr-ease);pointer-events:none}
+.fr-dock a:hover .fr-lbl{opacity:1;transform:translate(0,-50%)}
+
+/* WhatsApp */
+.fr-wa{bottom:82px;background:linear-gradient(145deg,#3BE07C,#1DA851);box-shadow:0 14px 30px -10px rgba(18,140,70,.7)}
+.fr-wa::after{color:#25D366}
+.fr-wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:fr-halo 2.6s ease-out infinite 1.3s}
+.fr-wa.on{animation:fr-wig 7s ease-in-out infinite 3s}
+.fr-wa.on:hover{transform:scale(1.1) rotate(-6deg);animation:none}
+.fr-wa .fr-dot{background:#E5484D;color:#fff}
+.fr-wa.ring{animation:fr-bounce .9s var(--fr-ease) 1}
+
+/* Instagram */
+.fr-ig{bottom:150px;background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%);box-shadow:0 14px 30px -10px rgba(214,36,159,.75),inset 0 1px 1px rgba(255,255,255,.45)}
+.fr-ig::after{color:#E1306C;animation-delay:.6s}
+.fr-ig::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%) -120% 0/250% 100% no-repeat;animation:fr-shine 4.5s ease-in-out infinite 1s}
+.fr-ig svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
+.fr-ig.on{animation:fr-wig2 7s ease-in-out infinite 6.5s}
+.fr-ig.on:hover{transform:scale(1.1) rotate(6deg);animation:none}
+.fr-ig .fr-dot{width:20px;background:#fff;color:#E1306C;font-family:Arial,sans-serif;font-size:12px}
+.fr-ig .fr-lbl b{font-weight:600;background:linear-gradient(90deg,#FA7E1E,#D62976,#962FBF);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+@keyframes fr-halo{from{transform:scale(1);opacity:.7}to{transform:scale(1.7);opacity:0}}
+@keyframes fr-dot{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes fr-wig{0%,88%,100%{transform:none}90%{transform:rotate(-12deg) scale(1.06)}93%{transform:rotate(10deg) scale(1.06)}96%{transform:rotate(-6deg)}}
+@keyframes fr-wig2{0%,88%,100%{transform:none}90%{transform:rotate(12deg) scale(1.06)}93%{transform:rotate(-10deg) scale(1.06)}96%{transform:rotate(6deg)}}
+@keyframes fr-bounce{0%{transform:scale(1)}30%{transform:scale(1.22) rotate(-8deg)}60%{transform:scale(.94) rotate(5deg)}100%{transform:none}}
+@keyframes fr-shine{0%,55%{background-position:-120% 0}85%,100%{background-position:220% 0}}
+
+@media (max-width:640px){.fr-dock a{right:14px;width:52px;height:52px}.fr-wa{bottom:72px}.fr-ig{bottom:134px}.fr-lbl{display:none}}
+@media (prefers-reduced-motion:reduce){.fr-dock a,.fr-dock a::before,.fr-dock a::after,.fr-dot{animation:none!important}}
+@media print{.fr-dock{display:none}}
