@@ -671,3 +671,34 @@ body,.top,.sec,.hero,.ph,.pie,.serv,.tag,.chip,.btn{transition:background-color 
   .cab-arco .pegatina{left:-30px;width:105px;bottom:-26px}
   .calle::before{background:linear-gradient(0deg,color-mix(in srgb,var(--tinta) 85%,transparent),transparent 75%)}
 }
+
+/* ---------- Oferta: etiqueta de ropa colgante «primeros bajos gratis» ---------- */
+.oferta{position:relative;display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--tinta);transform-origin:50% 0;animation:balanceo 4.5s ease-in-out infinite}
+.oferta:hover{animation-play-state:paused}
+@keyframes balanceo{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.oferta-hilo{width:2px;height:34px;background:repeating-linear-gradient(var(--rosa-2) 0 5px,transparent 5px 8px)}
+.oferta-tag{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:30px 20px 16px;min-width:170px;text-align:center;background:var(--manteca);border-radius:12px 12px 18px 18px;
+  clip-path:polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%);box-shadow:0 20px 34px -18px rgba(0,0,0,.6);
+  background-image:radial-gradient(circle at 50% 12px,var(--tinta) 0 5px,transparent 6px),linear-gradient(var(--manteca),color-mix(in srgb,var(--manteca) 80%,var(--rosa)))}
+.oferta-tag::after{content:"";position:absolute;inset:7px;border:1.5px dashed color-mix(in srgb,var(--violeta) 55%,transparent);border-radius:8px 8px 13px 13px;clip-path:inherit;pointer-events:none}
+.oferta-tag small{font:700 12px var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--violeta-2)}
+.oferta-tag b{font:600 1.15rem/1.1 var(--f-display);color:var(--tinta)}
+.oferta-tag em{font:700 1.9rem/1 var(--f-script);font-style:normal;color:var(--violeta)}
+.oferta-tag i{font:800 11.5px var(--f-body);font-style:normal;color:#1FA855;margin-top:6px}
+.cab-lado .oferta{position:absolute;top:-96px;right:190px;z-index:4}
+.cab-index .cab-lado{position:relative}
+.chip-oferta{text-decoration:none;background:var(--manteca)!important;border-color:var(--oro)!important;border-style:solid!important}
+.oferta-sec{background:linear-gradient(120deg,var(--rosa-claro),var(--lila));overflow:hidden}
+.oferta-grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.oferta.grande .oferta-hilo{height:60px}
+.oferta.grande .oferta-tag{min-width:250px;padding:40px 30px 24px}
+.oferta.grande .oferta-tag b{font-size:1.6rem}
+.oferta.grande .oferta-tag em{font-size:2.8rem}
+.oferta-sec h2 em{font-style:normal;font-family:var(--f-script);color:var(--violeta)}
+@media (max-width:1240px){.cab-lado .oferta{top:-80px;right:170px}}
+@media (max-width:900px){
+  .cab-index .cab-lado .oferta{display:none}
+  .oferta-grid{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .oferta-grid .btns{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.oferta{animation:none}}

@@ -111,7 +111,8 @@
   }
 
   /* ---------- Abierto / cerrado (hora de Tarragona) ---------- */
-  var HORAS = { 1: [10, 19], 2: [10, 19], 3: [10, 19], 4: [10, 19], 5: [10, 19] };
+  var HORAS = { 1: [11, 19], 2: [11, 19], 3: [11, 19], 4: [11, 19], 5: [11, 19], 6: [11, 13.5] };
+  function hm(x) { var h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + (m < 10 ? '0' : '') + m; }
   function ahora() {
     try {
       var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
@@ -121,12 +122,12 @@
   }
   var t = ahora(), hz = HORAS[t.dia], abierto = !!(hz && t.h >= hz[0] && t.h < hz[1]);
   var txt;
-  if (abierto) txt = 'Abierto ahora · hasta las ' + hz[1] + ':00';
+  if (abierto) txt = 'Abierto ahora · hasta las ' + hm(hz[1]);
   else {
     var nd = t.dia, n = 0;
-    if (hz && t.h < hz[0]) txt = 'Cerrado · abre hoy a las ' + hz[0] + ':00';
+    if (hz && t.h < hz[0]) txt = 'Cerrado · abre hoy a las ' + hm(hz[0]);
     else { do { nd = (nd + 1) % 7; n++; } while (!HORAS[nd] && n < 8);
-      txt = 'Cerrado · abre ' + (n === 1 ? 'mañana' : ['el domingo', 'el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado'][nd]) + ' a las 10:00'; }
+      txt = 'Cerrado · abre ' + (n === 1 ? 'mañana' : ['el domingo', 'el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado'][nd]) + ' a las ' + hm(HORAS[nd][0]); }
   }
   $$('.estado').forEach(function (e) { e.classList.toggle('abierto', abierto); var s = $('span', e); if (s) s.textContent = txt; });
   $$('.horario tr[data-d="' + t.dia + '"]').forEach(function (r) { r.classList.add('hoy'); });
