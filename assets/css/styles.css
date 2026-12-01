@@ -706,7 +706,7 @@ body,.top,.sec,.hero,.ph,.pie,.serv,.tag,.chip,.btn{transition:background-color 
 /* ==========================================================================
    Tres portadas para el index (selector «Portada» en el panel de Paletas)
    ========================================================================== */
-html:not([data-portada]) .portada:not(.p-mosaico),
+html:not([data-portada]) .portada:not(.p-calle),
 html[data-portada="mosaico"] .portada:not(.p-mosaico),
 html[data-portada="calle"] .portada:not(.p-calle),
 html[data-portada="escaparate"] .portada:not(.p-escaparate){display:none!important}
@@ -815,3 +815,7 @@ html[data-portada="escaparate"] .portada:not(.p-escaparate){display:none!importa
 .sel-portada .paletas-btn i{border-radius:50% 50% 8px 8px;background:url(../img/ig/gm-escaparate-novia-fiesta.webp) center 30%/cover;animation:balanceo 5s ease-in-out infinite;transform-origin:50% 100%}
 .paletas-panel button .mini{flex:none;width:66px;height:48px;object-fit:cover;border-radius:24px 24px 8px 8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 @media (max-width:600px){.sel-portada{left:76px}}
+
+/* Portada por defecto: La calle (nota de ilustración en la esquina) */
+.pc-nota{position:absolute;right:18px;bottom:64px;z-index:2;padding:4px 12px;border-radius:20px;background:rgba(0,0,0,.32);color:rgba(255,255,255,.85);font:600 11.5px var(--f-body);backdrop-filter:blur(4px)}
+@media (max-width:900px){.pc-nota{top:292px;bottom:auto;right:10px;font-size:10.5px}}

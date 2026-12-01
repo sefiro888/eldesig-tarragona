@@ -216,7 +216,7 @@
     $$('[data-tema]').forEach(function (b) { if (b !== de) b.setAttribute('aria-pressed', b.getAttribute('data-tema') === t); });
   }
   function marcaP() {
-    var t = de.getAttribute('data-portada') || 'mosaico';
+    var t = de.getAttribute('data-portada') || 'calle';
     $$('button[data-portada]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-portada') === t); });
   }
   $$('.paletas').forEach(function (pal) {
